@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevisApp — Créez vos devis professionnels</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<!-- ── FOND DÉCORATIF ─────────────────────────────────────────────────────── -->
+<div class="bg-orb orb-1"></div>
+<div class="bg-orb orb-2"></div>
+<div class="bg-grid"></div>
+
+<!-- ── HEADER ────────────────────────────────────────────────────────────── -->
+<header class="app-header">
+  <div class="logo-mark">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+      <rect x="2" y="2" width="13" height="13" rx="2" fill="#C9A84C"/>
+      <rect x="17" y="2" width="13" height="13" rx="2" fill="#1A2B4A" opacity=".6"/>
+      <rect x="2" y="17" width="13" height="13" rx="2" fill="#1A2B4A" opacity=".6"/>
+      <rect x="17" y="17" width="13" height="13" rx="2" fill="#C9A84C" opacity=".8"/>
+    </svg>
+    <span>DevisApp</span>
+  </div>
+  <div class="header-badge">Gratuit & Sécurisé</div>
+</header>
+
+<!-- ── HERO ──────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <h1 class="hero-title">
+    Créez un devis<br>
+    <em>professionnel</em> en 3 min
+  </h1>
+  <p class="hero-sub">Remplissez simplement vos informations et téléchargez votre devis PDF prêt à imprimer.</p>
+  <div class="steps-indicator" id="stepsBar">
+    <div class="step-dot active" data-step="0"><span>1</span><label>Votre entreprise</label></div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="1"><span>2</span><label>Client</label></div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="2"><span>3</span><label>Prestations</label></div>
+    <div class="step-line"></div>
+    <div class="step-dot" data-step="3"><span>4</span><label>Finaliser</label></div>
+  </div>
+</section>
+
+<!-- ── MAIN CARD ──────────────────────────────────────────────────────────── -->
+<main class="form-card">
+
+  <!-- ════ ÉTAPE 0 — EMETTEUR ════════════════════════════════════════════════ -->
+  <section class="step-panel active" id="step-0">
+    <div class="step-header">
+      <div class="step-icon">🏢</div>
+      <div>
+        <h2>Votre entreprise</h2>
+        <p>Ces informations apparaîtront en haut du devis</p>
+      </div>
+    </div>
+
+    <!-- Logo Upload -->
+    <div class="logo-upload-zone" id="logoZone">
+      <input type="file" id="logoInput" accept="image/*" hidden>
+      <div class="logo-placeholder" id="logoPlaceholder">
+        <div class="logo-icon">
+          <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="19" stroke="#C9A84C" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <path d="M20 12v16M12 20h16" stroke="#C9A84C" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="logo-upload-text"><strong>Cliquez</strong> pour ajouter votre logo</p>
+        <p class="logo-upload-hint">PNG, JPG, SVG — max 5 Mo</p>
+      </div>
+      <img id="logoPreview" class="logo-preview" src="" alt="Logo" hidden>
+      <button class="logo-remove" id="logoRemove" hidden>✕ Supprimer</button>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-group full">
+        <label>Nom de l'entreprise ou votre nom *</label>
+        <input type="text" id="e_nom" placeholder="Ex : Agence Créative Touba" maxlength="100">
+      </div>
+      <div class="field-group full">
+        <label>Slogan / Domaine d'activité</label>
+        <input type="text" id="e_slogan" placeholder="Ex : Design & Communication visuelle" maxlength="150">
+      </div>
+      <div class="field-group full">
+        <label>Adresse complète</label>
+        <input type="text" id="e_adresse" placeholder="Ex : Quartier Darou Salam, Touba, Sénégal" maxlength="200">
+      </div>
+      <div class="field-group">
+        <label>Téléphone</label>
+        <input type="tel" id="e_telephone" placeholder="+221 77 000 00 00" maxlength="30">
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="e_email" placeholder="contact@monentreprise.com" maxlength="100">
+      </div>
+      <div class="field-group">
+        <label>N° NINEA / RC</label>
+        <input type="text" id="e_siret" placeholder="Ex : 00123456 7 C1" maxlength="50">
+      </div>
+      <div class="field-group">
+        <label>Site web</label>
+        <input type="text" id="e_web" placeholder="www.monentreprise.com" maxlength="100">
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <span></span>
+      <button class="btn-next" onclick="goStep(1)">Suivant — Client <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- ════ ÉTAPE 1 — CLIENT ══════════════════════════════════════════════════ -->
+  <section class="step-panel" id="step-1">
+    <div class="step-header">
+      <div class="step-icon">👤</div>
+      <div>
+        <h2>Informations du client</h2>
+        <p>À qui est destiné ce devis ?</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <div class="field-group full">
+        <label>Nom du client ou entreprise *</label>
+        <input type="text" id="c_nom" placeholder="Ex : M. Mbaye Diallo / Entreprise XY" maxlength="100">
+      </div>
+      <div class="field-group full">
+        <label>Adresse</label>
+        <input type="text" id="c_adresse" placeholder="Adresse complète du client" maxlength="200">
+      </div>
+      <div class="field-group">
+        <label>Téléphone</label>
+        <input type="tel" id="c_telephone" placeholder="+221 77 000 00 00" maxlength="30">
+      </div>
+      <div class="field-group">
+        <label>Email</label>
+        <input type="email" id="c_email" placeholder="client@email.com" maxlength="100">
+      </div>
+      <div class="field-group full">
+        <label>Référence client (optionnel)</label>
+        <input type="text" id="c_ref" placeholder="Ex : REF-2025-001" maxlength="50">
+      </div>
+    </div>
+
+    <!-- Méta devis -->
+    <div class="meta-section">
+      <h3 class="section-title">📅 Informations du devis</h3>
+      <div class="form-grid">
+        <div class="field-group">
+          <label>Numéro du devis</label>
+          <input type="text" id="m_numero" placeholder="Ex : DEV-2025-001" maxlength="30">
+        </div>
+        <div class="field-group">
+          <label>Date d'émission</label>
+          <input type="date" id="m_date_emission">
+        </div>
+        <div class="field-group">
+          <label>Valide jusqu'au</label>
+          <input type="date" id="m_date_validite">
+        </div>
+        <div class="field-group">
+          <label>Délai de livraison</label>
+          <input type="text" id="m_delai" placeholder="Ex : 7 jours ouvrés" maxlength="50">
+        </div>
+        <div class="field-group full">
+          <label>Mode de paiement</label>
+          <select id="m_paiement">
+            <option value="">Choisir...</option>
+            <option>Virement bancaire</option>
+            <option>Espèces</option>
+            <option>Chèque</option>
+            <option>Wave / Orange Money</option>
+            <option>30% acompte, solde à la livraison</option>
+            <option>50% acompte, 50% à la livraison</option>
+            <option>Paiement intégral à la commande</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-prev" onclick="goStep(0)"><span class="arrow">←</span> Retour</button>
+      <button class="btn-next" onclick="goStep(2)">Suivant — Prestations <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- ════ ÉTAPE 2 — LIGNES ══════════════════════════════════════════════════ -->
+  <section class="step-panel" id="step-2">
+    <div class="step-header">
+      <div class="step-icon">📋</div>
+      <div>
+        <h2>Prestations & Produits</h2>
+        <p>Détaillez chaque élément du devis</p>
+      </div>
+    </div>
+
+    <!-- Tableau des lignes -->
+    <div class="lignes-container">
+      <div class="lignes-header">
+        <span class="lh-desc">Description</span>
+        <span class="lh-qty">Qté</span>
+        <span class="lh-unit">Unité</span>
+        <span class="lh-pu">Prix unitaire HT</span>
+        <span class="lh-total">Total HT</span>
+        <span class="lh-del"></span>
+      </div>
+      <div id="lignesBody"></div>
+    </div>
+
+    <button class="btn-add-line" onclick="addLigne()">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v12M2 8h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      Ajouter une ligne
+    </button>
+
+    <!-- Totaux live -->
+    <div class="totaux-box">
+      <div class="tva-remise-row">
+        <div class="field-group">
+          <label>Remise globale (%)</label>
+          <input type="number" id="t_remise" value="0" min="0" max="100" step="0.5">
+        </div>
+        <div class="field-group">
+          <label>TVA (%)</label>
+          <input type="number" id="t_tva" value="18" min="0" max="100" step="0.5">
+        </div>
+        <div class="field-group">
+          <label>Devise</label>
+          <select id="t_devise">
+            <option value="FCFA">FCFA</option>
+            <option value="EUR">EUR €</option>
+            <option value="USD">USD $</option>
+            <option value="MAD">MAD</option>
+          </select>
+        </div>
+      </div>
+      <div class="totaux-lines">
+        <div class="total-row"><span>Sous-total HT</span><strong id="disp_st">0,00</strong></div>
+        <div class="total-row"><span id="disp_remise_label">Remise (0%)</span><strong id="disp_remise">0,00</strong></div>
+        <div class="total-row"><span id="disp_tva_label">TVA (18%)</span><strong id="disp_tva_val">0,00</strong></div>
+        <div class="total-row total-ttc"><span>TOTAL TTC</span><strong id="disp_ttc">0,00</strong></div>
+      </div>
+    </div>
+
+    <div class="step-nav">
+      <button class="btn-prev" onclick="goStep(1)"><span class="arrow">←</span> Retour</button>
+      <button class="btn-next" onclick="goStep(3)">Suivant — Finaliser <span class="arrow">→</span></button>
+    </div>
+  </section>
+
+  <!-- ════ ÉTAPE 3 — FINALISER ══════════════════════════════════════════════ -->
+  <section class="step-panel" id="step-3">
+    <div class="step-header">
+      <div class="step-icon">✍️</div>
+      <div>
+        <h2>Finaliser le devis</h2>
+        <p>Ajoutez votre signature et les conditions</p>
+      </div>
+    </div>
+
+    <!-- Signature pad -->
+    <div class="signature-section">
+      <h3 class="section-title">🖊️ Votre signature</h3>
+      <p class="section-hint">Signez dans le cadre ci-dessous avec votre souris ou votre doigt</p>
+      <div class="canvas-wrapper">
+        <canvas id="signCanvas" width="600" height="180"></canvas>
+        <div class="canvas-hint" id="canvasHint">Signez ici...</div>
+      </div>
+      <div class="sign-actions">
+        <button class="btn-clear-sign" onclick="clearSignature()">🗑️ Effacer</button>
+        <button class="btn-upload-sign" onclick="document.getElementById('signFileInput').click()">📁 Importer une signature</button>
+        <input type="file" id="signFileInput" accept="image/*" hidden onchange="importSignature(event)">
+      </div>
+    </div>
+
+    <!-- Notes -->
+    <div class="notes-section">
+      <h3 class="section-title">📝 Conditions & Notes</h3>
+      <textarea id="notes_text" placeholder="Ajoutez vos conditions particulières, garanties, modalités...&#10;&#10;Ex: Acompte de 30% à la commande. Délai de rétractation : 14 jours. Les prix s'entendent hors taxes." rows="5" maxlength="1000"></textarea>
+    </div>
+
+    <!-- Aperçu récapitulatif -->
+    <div class="recap-box" id="recapBox">
+      <h3 class="section-title">📄 Récapitulatif</h3>
+      <div id="recapContent"></div>
+    </div>
+
+    <div class="step-nav generate-nav">
+      <button class="btn-prev" onclick="goStep(2)"><span class="arrow">←</span> Retour</button>
+      <button class="btn-generate" id="btnGenerate" onclick="generateDevis()">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M4 14l2 2 4-4 4 4 2-2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M4 5h12M4 9h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        Générer le Devis PDF
+      </button>
+    </div>
+
+    <!-- État génération -->
+    <div class="generate-status" id="generateStatus" hidden>
+      <div class="spinner"></div>
+      <span>Génération en cours...</span>
+    </div>
+    <div class="generate-success" id="generateSuccess" hidden>
+      <div class="success-icon">✅</div>
+      <h3>Votre devis est prêt !</h3>
+      <p>Le téléchargement a démarré automatiquement.</p>
+      <button class="btn-new" onclick="resetAll()">Créer un nouveau devis</button>
+    </div>
+    <div class="generate-error" id="generateError" hidden>
+      <div class="error-icon">⚠️</div>
+      <p id="errorMsg">Une erreur s'est produite.</p>
+      <button class="btn-retry" onclick="generateDevis()">Réessayer</button>
+    </div>
+
+  </section>
+
+</main>
+
+<!-- ── FOOTER ──────────────────────────────────────────────────────────────── -->
+<footer class="app-footer">
+  <p>DevisApp — Vos données ne quittent pas votre appareil lors de la génération locale. <br> @sdbsncode.</p>
+</footer>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

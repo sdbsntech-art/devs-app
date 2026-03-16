@@ -1,0 +1,21 @@
+2026-03-16 17:53:02,423 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-16 17:53:02,424 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-16 17:53:02,445 [INFO]  * Restarting with stat
+2026-03-16 17:53:03,143 [WARNING]  * Debugger is active!
+2026-03-16 17:53:03,148 [INFO]  * Debugger PIN: 127-348-809
+2026-03-16 17:53:46,569 [INFO] 127.0.0.1 - - [16/Mar/2026 17:53:46] "GET / HTTP/1.1" 200 -
+2026-03-16 17:53:46,820 [INFO] 127.0.0.1 - - [16/Mar/2026 17:53:46] "GET /static/js/app.js HTTP/1.1" 200 -
+2026-03-16 17:53:46,826 [INFO] 127.0.0.1 - - [16/Mar/2026 17:53:46] "GET /static/css/style.css HTTP/1.1" 200 -
+2026-03-16 17:53:47,012 [INFO] 127.0.0.1 - - [16/Mar/2026 17:53:47] "[33mGET /favicon.ico HTTP/1.1[0m" 404 -
+2026-03-16 17:56:46,678 [INFO] 127.0.0.1 - - [16/Mar/2026 17:56:46] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-03-16 17:56:46,709 [INFO] 127.0.0.1 - - [16/Mar/2026 17:56:46] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-03-16 20:25:37,585 [INFO] 127.0.0.1 - - [16/Mar/2026 20:25:37] "GET / HTTP/1.1" 200 -
+2026-03-16 20:25:37,662 [INFO] 127.0.0.1 - - [16/Mar/2026 20:25:37] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-03-16 20:25:37,676 [INFO] 127.0.0.1 - - [16/Mar/2026 20:25:37] "[36mGET /static/js/app.js HTTP/1.1[0m" 304 -
+2026-03-16 20:52:04,029 [INFO] [31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on http://127.0.0.1:5000
+2026-03-16 20:52:04,030 [INFO] [33mPress CTRL+C to quit[0m
+2026-03-16 20:52:04,035 [INFO]  * Restarting with stat
+2026-03-16 20:52:04,891 [WARNING]  * Debugger is active!
+2026-03-16 20:52:04,909 [INFO]  * Debugger PIN: 127-348-809
